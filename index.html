@@ -1,0 +1,47 @@
+<html>
+	<head>
+		<title> Inspirational Message App </title>
+		<link	rel="stylesheet"	href="mystyle.css" />
+	</head>
+	<body>
+		<h1>  Inspirational Message App </h1>
+		<form onsubmit="giq(event)">
+			<input type="submit"	id="btn"		value="Get Inpirational Message"/>
+		</form>
+		<h2 id="author"></h2>
+		<h2 id="quote"></h2>
+			
+		<script>
+			function giq(event)
+			{
+				event.preventDefault();
+
+				let btn = document.getElementById("btn");
+				let author = document.getElementById("author");
+				let quote = document.getElementById("quote");
+	
+			
+				btn.disabled=true;
+				let url = "https://iqbe26april26.onrender.com/giq";
+
+				fetch(url)
+				.then(res => {
+					return res.json();
+				})
+				.then(data => {
+					if (data.status === "success") {
+						author.textContent = data.author;
+						quote.textContent = data.quote;
+					} else {
+						author.textContent = data.errmsg;
+					}
+					btn.disabled=false;
+				})
+				.catch(err => {
+					msg.textContent = "issue " + err;
+					btn.disabled=false;
+				});
+			}
+		</script>
+	</body>
+</html>
